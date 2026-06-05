@@ -1,0 +1,11 @@
+**/__pycache__/
+node_modules/
+.pytest_cache/
+static/
+.coverage
+*.db
+*.egg-info
+*.log
+*.mo
+.DS_Store
+.env
