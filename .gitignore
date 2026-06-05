@@ -1,0 +1,21 @@
+*.db
+*.env
+*fixtures.json
+!resource_planning/core/migrations/local_fixtures.json
+*.pem
+metadata.json
+*.mo
+*.tfbackend
+*.tmp
+*.egg-info
+node_modules/
+static/
+!resource_planning/static
+resource_planning/static/sha.txt
+__pycache__/
+.coverage
+.DS_Store
+.venv
+
+# including this just to be explicit. Pytest itself already ensures its cache directory is ignored by Git.
+.pytest_cache/
