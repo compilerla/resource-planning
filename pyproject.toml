@@ -25,6 +25,13 @@ dev = [
     "pre-commit",
     "setuptools_scm>=8"
 ]
+test = [
+    "coverage",
+    "pytest",
+    "pytest-django",
+    "pytest-mock",
+    "pytest-socket",
+]
 
 [project.urls]
 Changelog = "https://github.com/compilerla/resource-planning/releases"
@@ -39,6 +46,14 @@ build-backend = "setuptools.build_meta"
 line-length = 127
 target-version = ['py312']
 include = '\.pyi?$'
+
+[tool.coverage.run]
+branch = true
+relative_files = true
+omit = [
+    "resource_planning/**/migrations/*"
+]
+source = ["resource_planning"]
 
 [tool.djlint]
 ignore = "H017,H031"
@@ -56,8 +71,11 @@ line_length = 127
 skip_gitignore = true
 
 [tool.pyright]
-include = ["resource_planning"]
+include = ["resource_planning", "tests/pytest"]
 typeCheckingMode = "off"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.pytest.settings"
 
 [tool.setuptools.packages.find]
 include = ["resource-planning*"]
