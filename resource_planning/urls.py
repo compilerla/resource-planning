@@ -10,7 +10,7 @@ import re
 
 from django.conf import settings
 from django.contrib import admin
-from django.urls import path, re_path
+from django.urls import include, path, re_path
 from django.views.static import serve
 
 logger = logging.getLogger(__name__)
@@ -29,3 +29,4 @@ if settings.RUNTIME_ENVIRONMENT() == settings.RUNTIME_ENVS.LOCAL:
     )
 
 urlpatterns.append(path("admin/", admin.site.urls))
+urlpatterns.append(path("google_sso/", include("django_google_sso.urls", namespace="django_google_sso")))
