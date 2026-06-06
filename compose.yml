@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: appcontainer/Dockerfile
+    image: resource_planning:latest
+    env_file: .env
+    ports:
+      - "${DJANGO_LOCAL_PORT:-8000}:8000"
+
+  dev:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    image: resource_planning:dev
+    env_file: .env
+    entrypoint: sleep infinity
+    ports:
+      - "${DJANGO_LOCAL_PORT:-8000}:8000"
+    volumes:
+      - ./:/compiler/app
