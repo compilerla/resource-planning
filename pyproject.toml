@@ -10,7 +10,7 @@ maintainers = [
   { name = "Compiler LLC", email = "dev@compiler.la" }
 ]
 dependencies = [
-    "Django==5.2.11",
+    "Django==5.2.15",
     "django-csp==4.0",
     "django-google-sso==9.0.3",
     "requests==2.32.5",
